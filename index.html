@@ -1,0 +1,65 @@
+   %%html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador Moto</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; padding: 20px; }
+        .container { background: white; padding: 20px; border-radius: 10px; max-width: 400px; margin: auto; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #d32f2f; }
+        input, select, button { width: 100%; padding: 10px; margin-top: 10px; border-radius: 5px; border: 1px solid #ccc; }
+        button { background: #0288d1; color: white; border: none; font-weight: bold; cursor: pointer; }
+        button:hover { background: #0277bd; }
+        .loading { display: none; margin-top: 20px; }
+        .result { display: none; margin-top: 20px; background: #e8f5e9; padding: 15px; border-radius: 5px; border: 1px solid #4caf50; }
+        .zap-btn { background: #25D366; color: white; text-decoration: none; padding: 10px; display: block; border-radius: 5px; margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="step1">
+        <h2>Simulador de Crédito</h2>
+        <label>Seu Nome:</label>
+        <input type="text" id="nome" placeholder="Digite seu nome">
+        <label>Modelo:</label>
+        <select id="modelo"><option>Titan 160</option><option>Fan 160</option><option>Biz</option></select>
+        <button onclick="buscar()">BUSCAR MELHOR TAXA</button>
+    </div>
+
+    <div id="step2" class="loading">
+        <p>🔄 Buscando nas financeiras...</p>
+        <p id="msg-teatro">Conectando...</p>
+    </div>
+
+    <div id="step3" class="result">
+        <h3>✅ Aprovado!</h3>
+        <p>Encontramos uma condição especial na loja <b>MOTO CITY</b>.</p>
+        <a id="linkZap" href="#" class="zap-btn" target="_blank">GARANTIR NO WHATSAPP</a>
+    </div>
+</div>
+
+<script>
+    function buscar() {
+        var nome = document.getElementById('nome').value;
+        if(!nome) { alert('Digite o nome!'); return; }
+        
+        document.getElementById('step1').style.display = 'none';
+        document.getElementById('step2').style.display = 'block';
+
+        setTimeout(() => { document.getElementById('msg-teatro').innerText = "Analisando Score..."; }, 1500);
+        setTimeout(() => { document.getElementById('msg-teatro').innerText = "Negociando taxas..."; }, 3000);
+        
+        setTimeout(() => {
+            document.getElementById('step2').style.display = 'none';
+            document.getElementById('step3').style.display = 'block';
+            var zap = "55999999999"; // SEU NUMERO AQUI
+            var texto = "Olá, fiz a simulação. Me chamo " + nome + " e quero a oferta!";
+            document.getElementById('linkZap').href = "https://wa.me/" + zap + "?text=" + encodeURIComponent(texto);
+        }, 5000);
+    }
+</script>
+
+</body>
+</html>
